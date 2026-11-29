@@ -1,61 +1,60 @@
 #include <iostream>
 using namespace std;
 
-int sumA(int a[10][10], int n)
+const int N = 10;
+
+int sumBelowMain(int a[N][N], int m)
 {
     int s = 0;
-    for (int i = 1; i < n; i++)
-        for (int j = 0; j < i; j++)
-            s = s + a[i][j];
+    for (int i = 0; i < m; i++)
+    {
+        for (int j = 0; j < m; j++)
+        {
+            if (i > j)
+                s = s + a[i][j];
+        }
+    }
     return s;
 }
 
 int main()
 {
-    int n, count;
-    int a[10][10];
+    int n, m;
+    int a[N][N];
+    int s, maxSum;
+    int k;
 
-    cout << "n = ";
+    cout << "Vvedite kolichestvo matric n = ";
     cin >> n;
-    cout << "count = ";
-    cin >> count;
+    cout << "Vvedite razmer matric m = ";
+    cin >> m;
 
-    int maxSum = 0;
-    int maxIndex = 1;
-    int first = 1;
+    maxSum = -1000000;
+    k = 0;
 
-    for (int k = 1; k <= count; k++)
+    for (int t = 0; t < n; t++)
     {
-        cout << "matrix " << k << ":\n";
-        for (int i = 0; i < n; i++)
-            for (int j = 0; j < n; j++)
+        cout << "Matrica " << t + 1 << ":" << endl;
+        for (int i = 0; i < m; i++)
+        {
+            for (int j = 0; j < m; j++)
+            {
                 cin >> a[i][j];
-
-        cout << "matrix " << k << ":\n";
-        for (int i = 0; i < n; i++)
-        {
-            for (int j = 0; j < n; j++)
-                cout << a[i][j] << "\t";
-            cout << "\n";
+            }
         }
 
-        int s = sumA(a, n);
-        cout << "sum = " << s << "\n";
+        s = sumBelowMain(a, m);
+        cout << "Summa nizhe glavnoy diagonali = " << s << endl;
 
-        if (first == 1)
+        if (s > maxSum)
         {
             maxSum = s;
-            maxIndex = k;
-            first = 0;
-        }
-        else if (s > maxSum)
-        {
-            maxSum = s;
-            maxIndex = k;
+            k = t + 1;
         }
     }
 
-    cout << "max sum = " << maxSum << " matrix " << maxIndex << "\n";
+    cout << "Max summa = " << maxSum << endl;
+    cout << "Ona u matricy nomer " << k << endl;
 
     return 0;
 }
